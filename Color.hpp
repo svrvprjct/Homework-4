@@ -1,5 +1,7 @@
 #pragma once
 
+#include <iosfwd>
+
 class Color {
   public:
     Color();
@@ -7,6 +9,8 @@ class Color {
     double red() const;
     double green() const;
     double blue() const;
+
+    friend std::istream& operator>>(std::istream& stream, Color& color);
 
   private:
     double r{};
