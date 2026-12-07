@@ -24,6 +24,7 @@ World::World(const std::string& worldFilePath) {
     Point velocity;
     Color color;
     double radius;
+    bool isCollidable;
 
     // Здесь не хватает обработки ошибок, но на текущем
     // уровне прохождения курса нас это устраивает
@@ -36,8 +37,10 @@ World::World(const std::string& worldFilePath) {
         stream >> color;
         // Читаем радиус шара
         stream >> radius;
+        // Читаем флаг коллизионности шара (true - шар участвует в коллизиях, false - не участвует)
+        stream >> std::boolalpha >> isCollidable;
 
-        balls.push_back(Ball(velocity, coords, radius, color));
+        balls.push_back(Ball(velocity, coords, radius, color, isCollidable));
     }
 }
 

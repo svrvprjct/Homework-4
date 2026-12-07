@@ -5,8 +5,8 @@
 
 class Ball {
 public:
-    Ball(Velocity velocity, Point center, double radius, Color color)
-        : velocity(velocity), center(center), radius(radius), color(color) {
+    Ball(Velocity velocity, Point center, double radius, Color color, bool collidable = true)
+        : velocity(velocity), center(center), radius(radius), color(color), collidable(collidable) {
         mass = (4. / 3.) * M_PI * std::pow(radius, 3);
     };
 
@@ -17,10 +17,13 @@ public:
     Point getCenter() const;
     double getRadius() const;
     double getMass() const;
+    bool isCollidable() const;
+
 private:
     Velocity velocity;
     Point center;
     double radius;
     double mass;
     Color color;
+    bool collidable;
 };

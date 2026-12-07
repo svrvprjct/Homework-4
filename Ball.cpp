@@ -62,3 +62,7 @@ double Ball::getRadius() const {
 double Ball::getMass() const {
     return this->mass;
 }
+
+bool Ball::isCollidable() const {
+    return this->collidable;
+}
